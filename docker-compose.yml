@@ -1,19 +1,19 @@
-version: '3.8'
-
 services:
   dockflow:
-    build:
-      context: ..
-      dockerfile: docker/Dockerfile
+    image: ghcr.io/fanling1970/dockflow:arm64
     container_name: dockflow
-    ports:
-      - "5000:5000"
+    restart: unless-stopped
+    pid: host
+    privileged: true
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - ./dockflow-data:/app/dockflow-data
+      - /mnt/mmcblk0p27/my-apps/dockfolw/dockflow-data:/app/dockflow-data
+      - /:/host
     environment:
+      - TZ=Asia/Shanghai
       - DOCKER_HOST=unix:///var/run/docker.sock
       - SSH_HOST=192.168.100.1
       - SSH_PORT=22
       - SSH_USER=root
-    restart: unless-stopped
+    ports:
+      - "15000:5000"

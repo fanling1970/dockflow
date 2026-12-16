@@ -113,4 +113,5 @@ npm run dev
   - 还需：添加自定义主题功能（当前只有浅色默认，无主题切换，需添加主题设置页）
   - 还需：弹出页样式标准化（统一 Dialog 样式：header 下划线、body padding、footer 按钮间距）
 - [x] 统一菜单按钮规格，添加自定义主题（参考 dpanel），弹出页参考 dpanel 样式
-- [ ] 使用新的docker-compose.yml services: dockflow: image: ghcr.io/fanling1970/dockflow:arm64 container_name: dockflow restart: unless-stopped pid: host privileged: true volumes: - /var/run/docker.sock:/var/run/docker.sock - /mnt/mmcblk0p27/my-apps/dockfolw/dockflow-data:/app/dockflow-data - /:/host environment: - TZ=Asia/Shanghai ports: - "15000:5000"
+- [x] 使用新的docker-compose.yml services: dockflow: image: ghcr.io/fanling1970/dockflow:arm64 container_name: dockflow restart: unless-stopped pid: host privileged: true volumes: - /var/run/docker.sock:/var/run/docker.sock - /mnt/mmcblk0p27/my-apps/dockfolw/dockflow-data:/app/dockflow-data - /:/host environment: - TZ=Asia/Shanghai ports: - "15000:5000"
+- [x] 所有菜单按钮统一规格，添加自定义主题（参考 dpanel），弹出页参考 dpanel 样式
