@@ -4,9 +4,10 @@ FROM python:3.10-slim
 WORKDIR /app
 
 # 安装系统依赖
-RUN apt-get update && apt-get install -y --no-cache \
+RUN apt-get update && apt-get install -y \
     gcc \
     libffi-dev \
+    && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
 # 复制依赖文件（第一层缓存）
