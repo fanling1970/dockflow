@@ -3,7 +3,7 @@ from flask_login import login_required
 import json
 from app.services.docker_service import DockerService
 from app.models.container import Container
-from app.models.audit_log import AuditLog
+from app.models.audit import AuditLog
 from datetime import datetime
 
 container_bp = Blueprint('container', __name__)

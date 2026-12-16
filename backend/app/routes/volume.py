@@ -2,7 +2,7 @@ from flask import Blueprint, request, jsonify
 from flask_login import login_required
 from app.services.docker_service import DockerService
 from app.models.volume import Volume
-from app.models.audit_log import AuditLog
+from app.models.audit import AuditLog
 from datetime import datetime
 
 volume_bp = Blueprint('volume', __name__)

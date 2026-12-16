@@ -3,7 +3,7 @@ from flask_login import login_required
 import os
 import paramiko
 from app.services.ssh_service import SSHService
-from app.models.audit_log import AuditLog
+from app.models.audit import AuditLog
 from datetime import datetime
 import io
 

@@ -2,7 +2,7 @@ from flask import Blueprint, request, jsonify
 from flask_login import login_required
 from app.services.docker_service import DockerService
 from app.models.network import Network
-from app.models.audit_log import AuditLog
+from app.models.audit import AuditLog
 from datetime import datetime
 
 network_bp = Blueprint('network', __name__)

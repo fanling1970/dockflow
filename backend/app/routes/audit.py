@@ -1,6 +1,6 @@
 from flask import Blueprint, request, jsonify
 from flask_login import login_required
-from app.models.audit_log import AuditLog
+from app.models.audit import AuditLog
 from datetime import datetime
 import json
 

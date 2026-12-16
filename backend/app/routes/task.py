@@ -2,7 +2,7 @@ from flask import Blueprint, request, jsonify
 from flask_login import login_required
 import apscheduler
 from app.models.task import Task
-from app.models.audit_log import AuditLog
+from app.models.audit import AuditLog
 from datetime import datetime
 import json
 from app.services.docker_service import DockerService
