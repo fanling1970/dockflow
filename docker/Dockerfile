@@ -17,11 +17,15 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/ ./backend/
 
 # 设置环境变量
-ENV FLASK_APP=backend.app
+ENV PYTHONUNBUFFERED=1
+ENV FLASK_APP=app.__init__:create_app
 ENV FLASK_ENV=production
+
+# 工作目录
+WORKDIR /app
 
 # 暴露端口
 EXPOSE 5000
 
 # 启动应用
-CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "4", "backend.app:app"]
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "4", "app:create_app()"]

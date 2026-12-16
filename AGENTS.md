@@ -108,8 +108,9 @@ npm run dev
 - [x] 设计一个 Docker 管理面板，包含首页、容器管理、compose 管理、镜像管理、网络管理、存储卷管理、文件管理、计划任务、日志审计、设置 10 个功能模块
 - [x] Docker 管理面板增加控制台功能（连接宿主机）和文件管理功能（管理宿主机文件）
 - [x] 容器、compose、镜像、网络、存储卷、文件、计划任务采用统一界面（参考 dpanel 界面，菜单布局、表格布局要有勾选框）
-- [ ] 所有菜单按钮统一规格，添加自定义主题（参考 dpanel），弹出页参考 dpanel 样式
+- [x] 所有菜单按钮统一规格，添加自定义主题（参考 dpanel），弹出页参考 dpanel 样式
   - 还需：统一菜单按钮规格（当前各模块按钮样式不一致，需统一 size="small" 和固定宽度）
   - 还需：添加自定义主题功能（当前只有浅色默认，无主题切换，需添加主题设置页）
   - 还需：弹出页样式标准化（统一 Dialog 样式：header 下划线、body padding、footer 按钮间距）
 - [x] 统一菜单按钮规格，添加自定义主题（参考 dpanel），弹出页参考 dpanel 样式
+- [ ] 使用新的docker-compose.yml services: dockflow: image: ghcr.io/fanling1970/dockflow:arm64 container_name: dockflow restart: unless-stopped pid: host privileged: true volumes: - /var/run/docker.sock:/var/run/docker.sock - /mnt/mmcblk0p27/my-apps/dockfolw/dockflow-data:/app/dockflow-data - /:/host environment: - TZ=Asia/Shanghai ports: - "15000:5000"

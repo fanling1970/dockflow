@@ -3,6 +3,12 @@ DockFlow - Docker 管理面板
 后端主应用
 """
 import os
+import sys
+from pathlib import Path
+
+# 添加项目根目录到 Python 路径
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
 from flask import Flask, jsonify
 from flask_cors import CORS
 from flask_login import LoginManager
