@@ -32,7 +32,7 @@
         <el-table-column prop="ipam_driver" label="IPAM 驱动" width="120" />
         <el-table-column label="操作" width="150" fixed="right">
           <template #default="{ row }">
-            <el-button size="small" type="danger" @click="handleDelete(row)">删除</el-button>
+            <el-button size="small" type="danger" :width="70" @click="handleDelete(row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>

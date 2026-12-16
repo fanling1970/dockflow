@@ -35,11 +35,11 @@
         <el-table-column prop="memory_usage" label="内存" width="120" />
         <el-table-column label="操作" width="250" fixed="right">
           <template #default="{ row }">
-            <el-button size="small" @click="handleView(row)">详情</el-button>
-            <el-button size="small" @click="handleStart(row)">启动</el-button>
-            <el-button size="small" @click="handleStop(row)">停止</el-button>
-            <el-button size="small" @click="handleRestart(row)">重启</el-button>
-            <el-button size="small" type="danger" @click="handleRemove(row)">删除</el-button>
+            <el-button size="small" :width="70" @click="handleView(row)">详情</el-button>
+            <el-button size="small" :width="70" @click="handleStart(row)">启动</el-button>
+            <el-button size="small" :width="70" @click="handleStop(row)">停止</el-button>
+            <el-button size="small" :width="70" @click="handleRestart(row)">重启</el-button>
+            <el-button size="small" type="danger" :width="70" @click="handleRemove(row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>

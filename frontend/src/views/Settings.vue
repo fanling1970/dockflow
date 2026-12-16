@@ -66,7 +66,7 @@
           
           <el-form :model="uiSettings" label-width="100px">
             <el-form-item label="主题">
-              <el-select v-model="uiSettings.theme">
+              <el-select v-model="uiSettings.theme" @change="handleThemeChange">
                 <el-option label="浅色" value="light" />
                 <el-option label="深色" value="dark" />
               </el-select>
@@ -89,6 +89,7 @@
           
           <div style="text-align: center;">
             <el-button type="primary" size="large" @click="handleSave">保存</el-button>
+            <el-button @click="$router.back()">取消</el-button>
           </div>
         </el-card>
       </el-col>
@@ -97,7 +98,7 @@
 </template>
 
 <script setup>
-import { reactive } from 'vue'
+import { reactive, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
 
 const userSettings = reactive({
@@ -121,9 +122,26 @@ const uiSettings = reactive({
   language: 'zh-CN'
 })
 
+function handleThemeChange() {
+  document.documentElement.setAttribute('data-theme', uiSettings.theme)
+  localStorage.setItem('theme', uiSettings.theme)
+  ElMessage.success('主题已切换')
+}
+
 function handleSave() {
+  const theme = localStorage.getItem('theme') || 'light'
+  uiSettings.theme = theme
+  document.documentElement.setAttribute('data-theme', theme)
   ElMessage.success('设置已保存')
 }
+
+onMounted(() => {
+  const savedTheme = localStorage.getItem('theme')
+  if (savedTheme) {
+    uiSettings.theme = savedTheme
+    document.documentElement.setAttribute('data-theme', savedTheme)
+  }
+})
 </script>
 
 <style scoped>

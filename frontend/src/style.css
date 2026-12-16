@@ -7,6 +7,27 @@
   
   --sidebar-width: 220px;
   --header-height: 60px;
+  
+  /* 主题变量 */
+  --el-bg-color: #f5f7fa;
+  --el-menu-bg-color: #304156;
+  --el-menu-text-color: #bfcbd9;
+  --el-menu-active-color: #409eff;
+  --el-menu-hover-color: #263445;
+  --el-header-bg-color: #fff;
+  --el-card-bg-color: #fff;
+  --el-main-bg-color: #f5f7fa;
+}
+
+[data-theme="dark"] {
+  --el-bg-color: #1a1a1a;
+  --el-menu-bg-color: #1f1f1f;
+  --el-menu-text-color: #bfcbd9;
+  --el-menu-active-color: #409eff;
+  --el-menu-hover-color: #2c2c2c;
+  --el-header-bg-color: #252525;
+  --el-card-bg-color: #252525;
+  --el-main-bg-color: #1a1a1a;
 }
 
 body {
@@ -36,6 +57,8 @@ body {
 .el-menu-item {
   color: #bfcbd9 !important;
   background-color: transparent !important;
+  border-radius: 4px;
+  margin: 4px 0;
 }
 
 .el-menu-item:hover {
@@ -90,16 +113,83 @@ body {
 /* 按钮样式 */
 .el-button {
   border-radius: 4px;
+  margin-right: 8px;
 }
 
 /* 弹窗样式 */
+.el-dialog {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
 .el-dialog__header {
   border-bottom: 1px solid #eee;
   padding: 15px 20px;
+  background-color: #f5f7fa;
+  border-radius: 8px 8px 0 0;
+}
+
+.el-dialog__headerbtn {
+  top: 16px;
+}
+
+.el-dialog__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #303133;
 }
 
 .el-dialog__body {
   padding: 20px;
+  color: #606266;
+  line-height: 1.6;
+}
+
+.el-dialog__footer {
+  padding: 10px 20px 15px;
+  text-align: right;
+  background-color: #f5f7fa;
+  border-top: 1px solid #eee;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.el-dialog__footer .el-button + .el-button {
+  margin-left: 10px;
+}
+
+.el-dialog__headerbtn .el-icon {
+  font-size: 16px;
+  color: #909399;
+  transition: color 0.3s;
+}
+
+.el-dialog__headerbtn .el-icon:hover {
+  color: #409eff;
+}
+
+/* 深色主题下的弹窗 */
+[data-theme="dark"] .el-dialog {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .el-dialog__header {
+  background-color: #252525;
+  border-bottom-color: #404040;
+}
+
+[data-theme="dark"] .el-dialog__title {
+  color: #fff;
+}
+
+[data-theme="dark"] .el-dialog__body {
+  color: #e5eaf3;
+  background-color: #252525;
+}
+
+[data-theme="dark"] .el-dialog__footer {
+  background-color: #252525;
+  border-top-color: #404040;
 }
 
 /* 标签页样式 */

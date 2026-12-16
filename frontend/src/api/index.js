@@ -1,6 +1,9 @@
 import request from './request'
 
 // 容器 API
+
+// 导出 request
+export { request }
 export const containerAPI = {
   // 获取容器列表
   listContainers(params) {
@@ -153,6 +156,33 @@ export const auditAPI = {
   // 导出审计日志
   exportAuditLogs() {
     return request.get('/audit/export')
+  }
+}
+
+// 文件 API
+export const fileAPI = {
+  // 获取远程目录列表
+  listRemoteDir(path) {
+    return request.get('/file/list', { params: { path } })
+  },
+  
+  // 上传文件
+  uploadFile(data) {
+    return request.post('/file/upload', data, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    })
+  },
+  
+  // 下载文件
+  downloadFile(path) {
+    return request.get(`/file/download/${path}`, {
+      responseType: 'blob'
+    })
+  },
+  
+  // 删除远程文件
+  deleteRemoteFile(path) {
+    return request.delete(`/file/delete/${path}`)
   }
 }
 

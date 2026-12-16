@@ -34,9 +34,9 @@
         <el-table-column prop="next_run_at" label="下次执行时间" width="180" />
         <el-table-column label="操作" width="200" fixed="right">
           <template #default="{ row }">
-            <el-button size="small" @click="handleRun(row)">手动执行</el-button>
-            <el-button size="small" @click="handleEdit(row)">编辑</el-button>
-            <el-button size="small" type="danger" @click="handleDelete(row)">删除</el-button>
+            <el-button size="small" :width="90" @click="handleRun(row)">手动执行</el-button>
+            <el-button size="small" :width="70" @click="handleEdit(row)">编辑</el-button>
+            <el-button size="small" type="danger" :width="70" @click="handleDelete(row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>

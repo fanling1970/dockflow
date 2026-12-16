@@ -32,10 +32,10 @@
         <el-table-column prop="modified" label="修改时间" width="180" />
         <el-table-column label="操作" width="200" fixed="right">
           <template #default="{ row }">
-            <el-button size="small" @click="handleView(row)">查看</el-button>
-            <el-button size="small" @click="handleDownload(row)">下载</el-button>
-            <el-button size="small" @click="handleUpload(row)">上传</el-button>
-            <el-button size="small" type="danger" @click="handleDelete(row)">删除</el-button>
+            <el-button size="small" :width="70" @click="handleView(row)">查看</el-button>
+            <el-button size="small" :width="70" @click="handleDownload(row)">下载</el-button>
+            <el-button size="small" :width="70" @click="handleUpload(row)">上传</el-button>
+            <el-button size="small" type="danger" :width="70" @click="handleDelete(row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>

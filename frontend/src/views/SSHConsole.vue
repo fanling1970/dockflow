@@ -5,7 +5,7 @@
         <div class="card-header">
           <span>SSH 控制台</span>
           <div class="header-actions">
-            <el-button :type="connected ? 'success' : 'danger'" @click="handleConnect">
+            <el-button :type="connected ? 'success' : 'primary'" @click="handleConnect">
               {{ connected ? '已连接' : '连接' }}
             </el-button>
             <el-button @click="handleDisconnect" :disabled="!connected">
